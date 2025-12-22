@@ -6,12 +6,12 @@
 // Tested with SolarEdge SE5K-RWB48
 // Version 1.0
 
-require('modbus_query_stream.php');
+require('modbus_query.php');
 
 $definition = array(
     array(
-        'unit' => 1,
-        'function' => 3,
+        'unit' => 1, // default value, can be omitted
+        'function' => 3, // default value, can be omitted
         'values' => array(
             array(
                 'name' => 'Inverter_Manufacturer',
@@ -47,8 +47,6 @@ $definition = array(
         )
     ),
     array(
-        'unit' => 1,
-        'function' => 3,
         'values' => array(
             array(
                 'name' => 'Meter_AC_Power_Value',
@@ -78,8 +76,6 @@ $definition = array(
         )
     ),
     array(
-        'unit' => 1,
-        'function' => 3,
         'lowWordFirst' => true,
         'values' => array(
             array(
@@ -105,7 +101,8 @@ $modbus = new ModbusQuery();
 
 $modbus->setDefinition($definition);
 
-$modbus->connect('192.168.34.165', 1502);
+// port 502 and protocol tcp are the default values and can be omitted
+$modbus->connect('192.168.1.20', 502, 'tcp');
 
 printData($modbus->readData());
 sleep(5);
